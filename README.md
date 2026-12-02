@@ -28,11 +28,12 @@ The M220 Silent is a three-button mouse with a fixed-resolution sensor, one AA b
 ## Install
 
 ```bash
-cd logi-mouse-control
-./install.sh
+git clone https://github.com/SamiulSourav/Logi-mouse-control.git
+cd Logi-mouse-control
+bash install.sh
 ```
 
-Run it as your normal user; it asks for `sudo` for two things only: installing `python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 python3-evdev`, and adding a udev rule. Everything else goes in your home folder.
+Run it as your normal user, not with `sudo`; it asks for your password for two things only: installing `python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 python3-evdev`, and adding a udev rule. Everything else goes in your home folder.
 
 Then:
 
@@ -41,6 +42,14 @@ Then:
 3. If wheel speed says it's waiting for permission, log out and back in once.
 
 Works on Ubuntu 22.04 and newer, on both Wayland and X11.
+
+To update later, pull the latest code and run the installer again:
+
+```bash
+cd Logi-mouse-control
+git pull
+bash install.sh
+```
 
 ## How wheel speed works
 
