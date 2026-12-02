@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Logitech Mouse
+Comment=Battery, DPI and scroll speed for Logitech mice
+Exec=@BIN@
+Icon=input-mouse
+Terminal=false
+Categories=Settings;HardwareSettings;GTK;
+Keywords=logitech;mouse;dpi;battery;scroll;wheel;
+StartupNotify=true

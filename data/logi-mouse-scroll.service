@@ -1,0 +1,12 @@
+[Unit]
+Description=Logi Mouse Control scroll speed
+Documentation=file://@PREFIX@/README.md
+
+[Service]
+Type=simple
+ExecStart=@BIN@ --scroll-daemon
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,18 @@
+# Logi Mouse Control
+# Gives the logged-in desktop user (not every account) access to:
+#   - Logitech receivers and devices over HID++ (battery, DPI, device info)
+#   - Logitech mouse input devices, mice only (scroll speed)
+#   - /dev/uinput, to create the virtual mouse used for scroll speed
+# Must sort before 73-seat-late.rules so the uaccess tag takes effect.
+
+ACTION=="remove", GOTO="logi_mouse_control_end"
+
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", TAG+="uaccess"
+SUBSYSTEM=="hidraw", KERNELS=="0005:046D:*", TAG+="uaccess"
+
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", ATTRS{idVendor}=="046d", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", KERNELS=="0005:046D:*", TAG+="uaccess"
+
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
+
+LABEL="logi_mouse_control_end"
